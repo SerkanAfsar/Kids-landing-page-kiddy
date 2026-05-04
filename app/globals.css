@@ -3,6 +3,11 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  --primary: #9c29b2;
+  --secondary: #ffc909;
+
+  --service-bg: #550964;
 }
 
 @theme inline {
@@ -10,6 +15,13 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-poppins: var(--font-poppins);
+  --font-righteous: var(--font-righteOusFont);
+
+  --breakpoint-3xl: 120rem;
+
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +31,194 @@
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html,
+  body {
+    @apply m-0 min-h-full p-0;
+  }
+  body {
+  }
+}
+@layer utilities {
+  .container {
+    @apply mx-auto;
+
+    @variant xl {
+      @apply max-w-7xl;
+    }
+
+    @variant max-xl {
+      @apply px-4;
+    }
+  }
+}
+
+.header {
+  @apply bg-primary font-poppins before:3xl:bg-contain relative z-10 block w-full bg-cover py-4 before:absolute before:top-[98%] before:right-0 before:left-0 before:h-35 before:bg-[url('/headerbottom.svg')] before:bg-cover before:bg-center before:bg-no-repeat before:content-[''] xl:py-7;
+}
+.hero-section {
+  @apply bg-secondary after:3xl:hidden! 3xl:pb-26! relative m-0 w-full bg-contain bg-no-repeat px-0 pt-14 after:absolute after:right-0 after:-bottom-35.25 after:left-0 after:block after:h-35.25 after:w-full after:bg-[url('/herosectionbottom.png')] after:bg-cover! after:bg-no-repeat xl:pt-24;
+}
+
+h1 {
+  color: #710a85;
+  -webkit-text-stroke-width: 3px;
+  -webkit-text-stroke-color: #fff;
+
+  font-size: 54px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 1.62px;
+  text-shadow: 4px 2px 2px #000;
+}
+
+h2 {
+  @apply font-righteous text-center text-4xl font-normal tracking-[1.08px] text-[#710A85];
+}
+
+.service-item {
+  @apply font-poppins hover:bg-primary flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-[#B887C1] bg-[#F3E9F5] px-8 py-5 text-center text-[#710A85] transition-all duration-300 hover:cursor-pointer hover:text-white;
+}
+.service-item h3 {
+  @apply text-[24px] font-semibold tracking-[0.72px];
+}
+
+.service-item p {
+  @apply text-[16px] tracking-[0.48px];
+}
+section {
+  @apply block w-full;
+}
+
+.about-us {
+  @apply bg-primary relative min-h-[400px] bg-cover bg-no-repeat py-30! before:absolute before:top-0! before:right-0 before:left-0 before:h-43 before:w-full before:-translate-y-22 before:bg-[url('/images/clouds.png')] before:bg-cover before:bg-center before:bg-no-repeat before:content-[''] after:absolute after:right-0 after:bottom-[-70px] after:left-0 after:h-43 after:w-full after:bg-[url('/images/clouds.png')] after:bg-cover after:content-[''] xl:py-40;
+}
+
+.about-us-info {
+  @apply flex flex-1 flex-col items-center justify-center! gap-2 text-center text-white xl:items-start xl:justify-start xl:text-left;
+}
+
+.about-us-info h4 {
+  @apply font-righteous text-xl font-normal tracking-[0.6px];
+}
+.about-us-info h5 {
+  @apply font-righteous text-[38px] tracking-[1.14px];
+}
+.about-us-info p {
+  @apply font-poppins mt-[10px] max-w-[580px] text-[16px] tracking-[0.48px];
+}
+.about-us-info a {
+  @apply mt-[30px] w-auto;
+}
+
+.our-classes {
+  background: linear-gradient(180deg, #fff 0%, #fff0e5 100%);
+  @apply min-h-100;
+}
+
+.item-count {
+  @apply font-righteous flex flex-col items-center justify-start gap-5 text-center text-2xl tracking-[0.72px] text-white;
+}
+
+.class-item {
+  @apply border-secondary bg-primary font-poppins flex w-full flex-col items-start justify-start gap-4 rounded-2xl border-4 p-4 text-white;
+}
+.class-item header {
+  @apply flex w-full! items-center justify-between;
+}
+.class-item header h5 {
+  @apply text-[18px] font-semibold tracking-[0.54px];
+}
+
+.class-item header .price {
+  @apply bg-secondary border-primary/50 text-primary flex h-11.25 w-11.25 items-center justify-center rounded-full border-4 text-center text-[14px] font-semibold;
+}
+
+.class-item p {
+  @apply text-[14px] font-normal tracking-[0.42px];
+}
+
+.class-item button {
+  @apply bg-secondary text-primary flex w-full cursor-pointer items-center justify-center rounded-md p-2 text-center text-[16px] font-medium tracking-[0.48px] transition-all duration-300 hover:text-white;
+}
+
+.class-item .info-section {
+  @apply flex w-full items-center justify-between;
+}
+.class-item .info-section .item {
+  @apply flex w-full flex-1 flex-col items-center justify-center gap-1;
+}
+.class-item .info-section .item:nth-child(2) {
+  @apply relative px-1 before:absolute before:top-[50%] before:left-1 before:h-6 before:w-[1px] before:-translate-y-1/2 before:bg-white/50 before:content-[''] after:absolute after:top-[50%] after:right-1 after:h-6 after:w-[1px] after:-translate-y-1/2 after:bg-white/50 after:content-[''];
+}
+.class-item .info-section .item h4,
+.class-item .info-section .item span {
+  @apply text-secondary text-[14px] font-bold tracking-[0.42px];
+}
+.class-item .info-section .item span {
+  @apply text-sm font-normal text-white;
+}
+
+.education {
+  background: linear-gradient(180deg, #fff 0%, #e8cded 100%);
+}
+
+.education-item {
+  @apply flex w-full flex-col items-center justify-between gap-12 rounded-[40px] bg-white p-8 shadow xl:flex-row;
+}
+
+.education-item header {
+  @apply flex flex-auto flex-col items-center justify-center gap-4 text-center xl:items-start;
+}
+.education-item header h3 {
+  @apply font-righteous text-xl font-normal tracking-[0.6px] text-[#710A85];
+}
+.education-item header p {
+  @apply font-poppins max-w-[240px] text-[14px] tracking-[0.42px] text-[#454444];
+}
+.education-item a {
+  @apply text-primary font-poppins relative flex pr-6! text-[16px] font-medium tracking-[0.48px] underline underline-offset-4 after:absolute after:top-[60%] after:right-0 after:block after:h-[17px] after:w-[17px] after:-translate-y-1/2 after:bg-[url('/arrow.svg')] after:bg-no-repeat after:content-[''] xl:mt-[25px];
+}
+
+.statistics-section {
+  @apply relative! bg-[#2E0336] bg-[url('/images/statisticsbg.png')] bg-position-[30px_0px] bg-no-repeat py-4 before:absolute before:-top-8 before:right-0 before:left-0 before:h-8 before:w-full before:bg-[url('/images/wavetop.png')] before:bg-center before:bg-no-repeat before:content-[''] after:absolute after:right-0 after:-bottom-8! after:left-0 after:h-8 after:w-full after:rotate-180 after:bg-[url('/images/wavetop.png')] after:bg-center after:bg-no-repeat after:content-[''] xl:py-30;
+}
+
+.statistic-item {
+  @apply font-righteous flex max-w-60 flex-col items-center justify-center text-white;
+}
+.statistic-item header {
+  @apply relative shrink-0 grow-0 text-center before:absolute before:inset-0;
+}
+.statistic-item header::before {
+  /* width: 300px;
+  height: 260px;
+  background: white; */
+  @apply absolute inset-0 -left-6 block h-65! w-[200px]! bg-white content-[''];
+
+  clip-path: path(
+    "M114.638 31.6916C134.586 55.4489 150.534 89.4072 126.541 109.553C102.548 129.699 26.3173 120.864 6.36931 97.1065C-13.5787 73.3492 17.5622 28.484 41.5552 8.33816C65.5481 -11.8077 94.6903 7.93432 114.638 31.6916Z"
+  );
+}
+.statistic-item h4 {
+  @apply mt-5 text-[30px] tracking-[0.9px];
+}
+.statistic-item span {
+  @apply block text-center text-[20px] tracking-[0.6px];
+}
+
+.starform-section .container {
+  @apply relative flex flex-col bg-[#FFE7C0] py-10! xl:px-25 xl:py-20;
+}
+.starform-section .container::before {
+  @apply absolute top-1 right-0 left-0 z-10 block h-[55px] w-full -translate-y-full! bg-[url('/images/startop.png')] bg-cover bg-center bg-no-repeat content-[''];
+}
+
+.starform-input {
+  @apply font-poppins w-full rounded-md border-none bg-[#F1F1F1] p-4 text-[16px] font-medium tracking-[0.48px] text-black placeholder:text-[#B9B9B9] focus-within:outline-gray-500;
+}
+
+.footer {
+  @apply mt-11.25 block w-full bg-[#171717]!;
 }
